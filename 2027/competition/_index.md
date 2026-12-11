@@ -1,8 +1,5 @@
 > **Registration Open.** [Register](https://forms.gle/tQTnzVApHgwRw33X6) by January 22, 2027 (AoE).
 
-Details that are still to be announced are listed on the [Rules page](rules.html#to-be-announced);
-see also the [timeline](#timeline).
-
 ## About
 
 The computational development of optimization tools is a key component within the MIP community and
