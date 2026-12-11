@@ -1,7 +1,7 @@
-> **Registration Open.** 
-[Register](https://forms.gle/tQTnzVApHgwRw33X6) by January 22, 2027 (AoE).
+> **Registration Open.** [Register](https://forms.gle/tQTnzVApHgwRw33X6) by January 22, 2027 (AoE).
 
-Details that are still to be announced are listed on the [Rules page](rules.html#to-be-announced); see also the [timeline](#timeline).
+Details that are still to be announced are listed on the [Rules page](rules.html#to-be-announced);
+see also the [timeline](#timeline).
 
 ## About
 
@@ -16,7 +16,8 @@ development of novel practical techniques within MIP technology. In 2025, it was
 permission, to honor Ailsa H. Land and Alison G. Harcourt (née Doig), who proposed the first
 LP-based branch-and-bound algorithm, a fundamental component of every modern MIP solver.
 
-The 2027 Land-Doig MIP competition is supported by Gurobi, which is providing prizes for the winner and honorable mentions.
+The 2027 Land-Doig MIP competition is supported by Gurobi, which is providing prizes for the winner
+and honorable mentions.
 
 <p style="text-align: center;"><a href="https://www.gurobi.com/"><img src="https://raw.githubusercontent.com/Gurobi/gurobi-machinelearning/main/docs/source/_static/gurobi_light_tagline.svg" alt="Gurobi" width="250"></a></p>
 
@@ -49,7 +50,8 @@ Furthermore, we will provide the following:
 | Mid-March 2027             | Final submission of code and report, evaluation on public and hidden set of instances |
 | End of May 2027            | MIP Workshop: Winners announced                                                       |
 
-Register with the [registration form](https://forms.gle/tQTnzVApHgwRw33X6) by January 22, 2027 (AoE).
+Register with the [registration form](https://forms.gle/tQTnzVApHgwRw33X6) by January 22, 2027
+(AoE).
 
 ## Organizing Committee
 

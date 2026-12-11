@@ -10,8 +10,8 @@ feasible) is a natural question that is hard to answer because of the combinator
 problem.
 
 A widely used feature of commercial MIP solvers for explaining infeasibility is the so-called
-Irreducible Infeasible Subsystem (IIS). In the literature, an IIS is typically defined as a subset of
-the original constraints of the MIP formulation (including variable-bound constraints and
+Irreducible Infeasible Subsystem (IIS). In the literature, an IIS is typically defined as a subset
+of the original constraints of the MIP formulation (including variable-bound constraints and
 integrality constraints) that is infeasible, but becomes feasible if any single element is removed.
 
 Producing a small IIS directly helps provide a short, readable explanation of the infeasibility of a
@@ -65,12 +65,12 @@ Following Guieu and Chinneck (1999), for an infeasible instance of MIP, we say t
   1. for every constraint $r \in C$, the subsystem $MIP(C \setminus \{r\}, J)$ is feasible;
   2. for every integer variable $j \in J$, the subsystem $MIP(C, J \setminus \{j\})$ is feasible.
 
-This is a single-element irreducibility definition: each linear constraint is one element,
-whatever its sense ($\le$, $\ge$ or $=$), and each lower or upper bound of a variable is an element
-of its own. In particular, relaxing a variable bound is treated as removing the corresponding bound
-constraint. Note, however, that bound constraints of a
-variable that remains integer in the subsystem (i.e., $x_j$ with $j \in J$) are always considered
-part of the subsystem: they are neither counted in its size nor considered for minimality.
+This is a single-element irreducibility definition: each linear constraint is one element, whatever
+its sense ($\le$, $\ge$ or $=$), and each lower or upper bound of a variable is an element of its
+own. In particular, relaxing a variable bound is treated as removing the corresponding bound
+constraint. Note, however, that bound constraints of a variable that remains integer in the
+subsystem (i.e., $x_j$ with $j \in J$) are always considered part of the subsystem: they are neither
+counted in its size nor considered for minimality.
 
 The _size_ of $MIP(C,J)$ is $|C'| + |J|$, where $C'$ is $C$ without the bound constraints of the
 variables $x_j$ with $j \in J$.
@@ -120,16 +120,27 @@ and innovation.
 
 ### Performance
 
-For each model $m$, the entry of a competitor $c$ is a subsystem $S$ of the constraints of $m$, together with certificates. For an entry $A$ with subsystem $S_A$, $t_A$ is its computation time in seconds, as measured by the organizers, and $s_A = |S_A|$ is its size, counting all constraints in $S_A$.
+For each model $m$, using the notation above, the entry of a competitor $c$ is a subsystem
+$MIP(C,J)$ of the constraints of $m$, together with certificates. For an entry $A$ with subsystem
+$S_A$, $t_A$ is its computation time in seconds, as measured by the organizers, and $s_A = |S_A|$ is
+its size, counting all constraints in $S_A$.
 
-An entry is **correct** if the organizers verify that $S_A$ is infeasible. A constraint $i \in S_A$ is **certified** if the competitor supplies a point showing that $S_A \setminus \lbrace i \rbrace$ is feasible and the point passes the organizers’ checker. Let $U_A$ be the number of uncertified constraints in $S_A$. A correct entry is a verified irreducible infeasible subsystem (IIS) exactly when $U_A = 0$.
+An entry is **correct** if the organizers verify that $S_A$ is infeasible. A constraint $i \in S_A$
+is **certified** if the competitor supplies a point showing that $S_A \setminus \lbrace i \rbrace$
+is feasible and the point passes the organizers’ checker. Let $U_A$ be the number of uncertified
+constraints in $S_A$. A correct entry is a verified irreducible infeasible subsystem (IIS) exactly
+when $U_A = 0$.
 
 Entries are ranked as follows:
-1. Among correct entries, a smaller $U$ is always better, regardless of size or time.
-2. Among correct entries with the same $U$, entry $A$ is better than entry $B$ if $t_A \leq t_B$ and $s_A \leq s_B$, with at least one strict inequality. Otherwise, such entries are tied.
-4. An entry that fails the infeasibility check is **wrong** and receives a penalty.
 
-We use the criteria above to score competitors and establish models' rankings. We then combine competitors' ranks across all models and the other evaluation components to determine the final standings.
+1. Among correct entries, a smaller $U$ is always better, regardless of size or time.
+2. Among correct entries with the same $U$, entry $A$ is better than entry $B$ if $t_A \leq t_B$ and
+   $s_A \leq s_B$, with at least one strict inequality. Otherwise, such entries are tied.
+3. An entry that fails the infeasibility check is **wrong** and receives a penalty.
+
+We use the criteria above to score competitors and establish models' rankings. We then combine
+competitors' ranks across all models and the other evaluation components to determine the final
+standings.
 
 The checker uses an absolute tolerance of $10^{-5}$ for certificates and for validating any
 solver-produced feasible point used to check subsystem infeasibility. See the
