@@ -91,19 +91,17 @@ IIS (see Evaluation Criteria).
 ### Instance Selection
 
 The competition instances are linear MIPs with continuous and integer variables, supplied in MPS
-format. RANGES, SOS, indicator and quadratic constraints, and semi-continuous variables are not
-supported; ambiguous MPS files are rejected by the checker. Public
-[sample instances and solutions](https://github.com/mixedinteger/MIPcc27/tree/main/smallset) are
-available in the GitHub repository. They can be used as a starting point for investigating the
-topic.
+format. The instances have no RANGES, SOS, indicator or quadratic constraints, or semi-continuous
+variables.
 
-<a id="call-for-instances"></a>**Call for instances.** We welcome submissions of interesting
-infeasible MIP instances from the community, in particular real-world or structurally novel
-instances for which a small IIS would be practically valuable or illustrative. Note that since
-entries are evaluated on whether they find an IIS, infeasibility should be provable in a reasonable
-amount of time (less than 10 minutes) with a state-of-the-art open-source solver. Please send
-submissions privately to [the committee chair](mailto:bonami+mipcc27@gurobi.com) by the beginning of
-December 2026.
+The competition will be judged on a public set of instances and a hidden set. Each set consists of
+50 instances. The [public set](https://github.com/mixedinteger/MIPcc27/tree/main/public_set) is
+available in the GitHub repository.
+
+The sets were composed from models in the MIPLIB, instances of other benchmarks, tailored instances
+made by the committee and instances submitted by others. The committee thanks in particular Bo Tang
+and Rolf van der Hulst. Instances have been renamed and variable names removed for convenience of
+the final evaluation.
 
 ### Input / Output
 

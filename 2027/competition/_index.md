@@ -44,8 +44,8 @@ Furthermore, we will provide the following:
 | Date                       | Milestone                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------- |
 | From October 2026          | Registration open                                                                     |
-| Beginning of December 2026 | Deadline for [instance submissions](topic.html#call-for-instances)                    |
-| End of December 2026       | Final evaluation details announced: instance sets, evaluation machine and ranking     |
+| Beginning of December 2026 | Deadline for instance submissions                                                     |
+| Mid-December 2026          | Final evaluation details announced: instances and scoring                             |
 | January 22, 2027 (AoE)     | Registration closes                                                                   |
 | Mid-March 2027             | Final submission of code and report, evaluation on public and hidden set of instances |
 | End of May 2027            | MIP Workshop: Winners announced                                                       |
@@ -67,7 +67,7 @@ For questions, feedback, or inquiries, please visit the competition GitHub repos
 [solution checker and helper scripts](https://github.com/mixedinteger/MIPcc27#check-your-solutions),
 [solution format](https://github.com/mixedinteger/MIPcc27/blob/main/SOLUTION_FORMAT.md),
 [program interface](https://github.com/mixedinteger/MIPcc27/blob/main/PROGRAM_INTERFACE.md), and
-[sample instances](https://github.com/mixedinteger/MIPcc27/tree/main/smallset). Participants can
+[public instances](https://github.com/mixedinteger/MIPcc27/tree/main/public_set). Participants can
 open an [Issue](https://github.com/mixedinteger/MIPcc27/issues) or start a
 [Discussion](https://github.com/mixedinteger/MIPcc27/discussions).
 

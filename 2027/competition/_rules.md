@@ -25,7 +25,7 @@ Refer to the GitHub repository for the exact
 [solution format](https://github.com/mixedinteger/MIPcc27/blob/main/SOLUTION_FORMAT.md) and
 [program interface](https://github.com/mixedinteger/MIPcc27/blob/main/PROGRAM_INTERFACE.md).
 
-Public [sample instances and solutions](https://github.com/mixedinteger/MIPcc27/tree/main/smallset)
+[Sample instances, solutions and example certificates](https://github.com/mixedinteger/MIPcc27/tree/main/smallset)
 are available.
 
 ## Rules and Eligibility
@@ -55,6 +55,12 @@ Rules for Participation above).
 
 - Competitors cannot use commercial solvers as subroutines of the final submission.
 
+### Evaluation
+
+Entries are evaluated on a public and a hidden set of instances (see
+[Instance Selection](topic.html#instance-selection)) and scored as described in
+[Performance](topic.html#performance).
+
 ### Evaluation Platform
 
 Each instance will have a wall-clock time limit of 3600 seconds, and each run will have at least 8
@@ -66,6 +72,5 @@ programs are invoked and how time is measured.
 
 The following will be published with the final rules:
 
-- Public and hidden evaluation instance sets (sample instances are already available)
 - Evaluation platform hardware
 - Submission process and exact dates and time zone
