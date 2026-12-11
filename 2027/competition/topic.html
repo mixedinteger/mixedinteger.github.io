@@ -274,31 +274,36 @@ interface</a>.</li>
 <p>As is usual in the MIP competition, the jury will evaluate the
 submissions based both on performance and innovation.</p>
 <h3 id="performance">Performance</h3>
-<p>For each model <span class="math inline">\(m\)</span>, the entry of a
-competitor <span class="math inline">\(c\)</span> is a subsystem <span
-class="math inline">\(S\)</span> of the constraints of <span
-class="math inline">\(m\)</span>, together with certificates. For an
-entry <span class="math inline">\(A\)</span> with subsystem <span
-class="math inline">\(S_A\)</span>, <span
+<p>For each instance, using the notation above, the entry <span
+class="math inline">\(A\)</span> of a competitor consists of a subsystem
+<span class="math inline">\(MIP(C,J)\)</span>, together with
+certificates. For convenience below, we denote by <span
+class="math inline">\(S_A\)</span> the set of elements kept in <span
+class="math inline">\(MIP(C, J)\)</span> for entry <span
+class="math inline">\(A\)</span> (i.e. the constraints in <span
+class="math inline">\(C&#39;\)</span> as defined above and the
+integrality restrictions in <span class="math inline">\(J\)</span>).</p>
+<p>For an entry <span class="math inline">\(A\)</span> with subsystem
+<span class="math inline">\(S_A\)</span>, <span
 class="math inline">\(t_A\)</span> is its computation time in seconds,
 as measured by the organizers, and <span class="math inline">\(s_A =
-|S_A|\)</span> is its size, counting all constraints in <span
+|S_A|\)</span> is its size, counting all elements in <span
 class="math inline">\(S_A\)</span>.</p>
 <p>An entry is <strong>correct</strong> if the organizers verify that
-<span class="math inline">\(S_A\)</span> is infeasible. A constraint
-<span class="math inline">\(i \in S_A\)</span> is
-<strong>certified</strong> if the competitor supplies a point showing
-that <span class="math inline">\(S_A \setminus \lbrace i
-\rbrace\)</span> is feasible and the point passes the organizers’
-checker. Let <span class="math inline">\(U_A\)</span> be the number of
-uncertified constraints in <span class="math inline">\(S_A\)</span>. A
-correct entry is a verified irreducible infeasible subsystem (IIS)
-exactly when <span class="math inline">\(U_A = 0\)</span>.</p>
+<span class="math inline">\(S_A\)</span> is infeasible. An element <span
+class="math inline">\(i \in S_A\)</span> is <strong>certified</strong>
+if the competitor supplies a point showing that <span
+class="math inline">\(S_A \setminus \lbrace i \rbrace\)</span> is
+feasible and the point passes the organizers’ checker. Let <span
+class="math inline">\(U_A\)</span> be the number of uncertified elements
+in <span class="math inline">\(S_A\)</span>. A correct entry is a
+verified irreducible infeasible subsystem (IIS) exactly when <span
+class="math inline">\(U_A = 0\)</span>.</p>
 <p>Entries are ranked as follows:</p>
 <ol type="1">
 <li>Among correct entries, a smaller <span
-class="math inline">\(U\)</span> is always better, regardless of size or
-time.</li>
+class="math inline">\(U_A\)</span> is always better, regardless of size
+or time.</li>
 <li>Among correct entries with the same <span
 class="math inline">\(U\)</span>, entry <span
 class="math inline">\(A\)</span> is better than entry <span
@@ -308,9 +313,10 @@ at least one strict inequality. Otherwise, such entries are tied.</li>
 <li>An entry that fails the infeasibility check is
 <strong>wrong</strong> and receives a penalty.</li>
 </ol>
-<p>We use the criteria above to score competitors and establish models'
-rankings. We then combine competitors' ranks across all models and the
-other evaluation components to determine the final standings.</p>
+<p>We use the criteria above to score competitors and establish
+instances' rankings. We then combine competitors' ranks across all
+instances and the other evaluation components to determine the final
+standings.</p>
 <p>The checker uses an absolute tolerance of <span
 class="math inline">\(10^{-5}\)</span> for certificates and for
 validating any solver-produced feasible point used to check subsystem

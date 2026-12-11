@@ -120,26 +120,29 @@ and innovation.
 
 ### Performance
 
-For each model $m$, using the notation above, the entry of a competitor $c$ is a subsystem
-$MIP(C,J)$ of the constraints of $m$, together with certificates. For an entry $A$ with subsystem
-$S_A$, $t_A$ is its computation time in seconds, as measured by the organizers, and $s_A = |S_A|$ is
-its size, counting all constraints in $S_A$.
+For each instance, using the notation above, the entry $A$ of a competitor consists of a subsystem
+$MIP(C,J)$, together with certificates. For convenience below, we denote by $S_A$ the set of
+elements kept in $MIP(C, J)$ for entry $A$ (i.e. the constraints in $C'$ as defined above and the
+integrality restrictions in $J$).
 
-An entry is **correct** if the organizers verify that $S_A$ is infeasible. A constraint $i \in S_A$
-is **certified** if the competitor supplies a point showing that $S_A \setminus \lbrace i \rbrace$
-is feasible and the point passes the organizers’ checker. Let $U_A$ be the number of uncertified
-constraints in $S_A$. A correct entry is a verified irreducible infeasible subsystem (IIS) exactly
-when $U_A = 0$.
+For an entry $A$ with subsystem $S_A$, $t_A$ is its computation time in seconds, as measured by the
+organizers, and $s_A = |S_A|$ is its size, counting all elements in $S_A$.
+
+An entry is **correct** if the organizers verify that $S_A$ is infeasible. An element $i \in S_A$ is
+**certified** if the competitor supplies a point showing that $S_A \setminus \lbrace i \rbrace$ is
+feasible and the point passes the organizers’ checker. Let $U_A$ be the number of uncertified
+elements in $S_A$. A correct entry is a verified irreducible infeasible subsystem (IIS) exactly when
+$U_A = 0$.
 
 Entries are ranked as follows:
 
-1. Among correct entries, a smaller $U$ is always better, regardless of size or time.
+1. Among correct entries, a smaller $U_A$ is always better, regardless of size or time.
 2. Among correct entries with the same $U$, entry $A$ is better than entry $B$ if $t_A \leq t_B$ and
    $s_A \leq s_B$, with at least one strict inequality. Otherwise, such entries are tied.
 3. An entry that fails the infeasibility check is **wrong** and receives a penalty.
 
-We use the criteria above to score competitors and establish models' rankings. We then combine
-competitors' ranks across all models and the other evaluation components to determine the final
+We use the criteria above to score competitors and establish instances' rankings. We then combine
+competitors' ranks across all instances and the other evaluation components to determine the final
 standings.
 
 The checker uses an absolute tolerance of $10^{-5}$ for certificates and for validating any
