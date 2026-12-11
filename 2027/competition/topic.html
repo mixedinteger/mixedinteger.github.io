@@ -1,23 +1,63 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>The 2027 Land-Doig MIP Competition ��� Topic</title>
+  <title>The 2027 Land-Doig MIP Competition — Topic</title>
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    span.underline{text-decoration: underline;}
-    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
-  </style>
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
   <link rel="stylesheet" href="https://www.mixedinteger.org/2027/css/normalize.css" />
   <link rel="stylesheet" href="https://www.mixedinteger.org/2027/css/skeleton.css" />
   <link rel="stylesheet" href="https://www.mixedinteger.org/2027/css/colors.css" />
   <link rel="stylesheet" href="https://www.mixedinteger.org/2027/css/site.css" />
-  <script
+  <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <style>
@@ -234,17 +274,43 @@ interface</a>.</li>
 <p>As is usual in the MIP competition, the jury will evaluate the
 submissions based both on performance and innovation.</p>
 <h3 id="performance">Performance</h3>
-<p>The evaluation criteria will combine:</p>
+<p>For each model <span class="math inline">\(m\)</span>, the entry of a
+competitor <span class="math inline">\(c\)</span> is a subsystem <span
+class="math inline">\(S\)</span> of the constraints of <span
+class="math inline">\(m\)</span>, together with certificates. For an
+entry <span class="math inline">\(A\)</span> with subsystem <span
+class="math inline">\(S_A\)</span>, <span
+class="math inline">\(t_A\)</span> is its computation time in seconds,
+as measured by the organizers, and <span class="math inline">\(s_A =
+|S_A|\)</span> is its size, counting all constraints in <span
+class="math inline">\(S_A\)</span>.</p>
+<p>An entry is <strong>correct</strong> if the organizers verify that
+<span class="math inline">\(S_A\)</span> is infeasible. A constraint
+<span class="math inline">\(i \in S_A\)</span> is
+<strong>certified</strong> if the competitor supplies a point showing
+that <span class="math inline">\(S_A \setminus \lbrace i
+\rbrace\)</span> is feasible and the point passes the organizers’
+checker. Let <span class="math inline">\(U_A\)</span> be the number of
+uncertified constraints in <span class="math inline">\(S_A\)</span>. A
+correct entry is a verified irreducible infeasible subsystem (IIS)
+exactly when <span class="math inline">\(U_A = 0\)</span>.</p>
+<p>Entries are ranked as follows:</p>
 <ol type="1">
-<li>Correctness: the output is obtained only by constraint removal
-(including bound constraints) and/or integrality-constraint removal, and
-it is infeasible.</li>
-<li>Size of the subsystem</li>
-<li>Speed of computation</li>
-<li>Whether the submitted subsystem is an IIS, supported by feasibility
-certificates (feasible solutions) for each single-element
-relaxation</li>
+<li>Among correct entries, a smaller <span
+class="math inline">\(U\)</span> is always better, regardless of size or
+time.</li>
+<li>Among correct entries with the same <span
+class="math inline">\(U\)</span>, entry <span
+class="math inline">\(A\)</span> is better than entry <span
+class="math inline">\(B\)</span> if <span class="math inline">\(t_A \leq
+t_B\)</span> and <span class="math inline">\(s_A \leq s_B\)</span>, with
+at least one strict inequality. Otherwise, such entries are tied.</li>
+<li>An entry that fails the infeasibility check is
+<strong>wrong</strong> and receives a penalty.</li>
 </ol>
+<p>We use the criteria above to score competitors and establish models'
+rankings. We then combine competitors' ranks across all models and the
+other evaluation components to determine the final standings.</p>
 <p>The checker uses an absolute tolerance of <span
 class="math inline">\(10^{-5}\)</span> for certificates and for
 validating any solver-produced feasible point used to check subsystem
@@ -255,7 +321,7 @@ href="https://github.com/mixedinteger/MIPcc27#check-your-solutions">solution
 checker</a> for the verification rules.</p>
 <h3 id="innovation">Innovation</h3>
 <p>The jury will also evaluate the quality and novelty of the approach
-described in the submitted report.</p></section>
+described in the submitted report and code.</p></section>
 <section class="mainstyle2"><h2 id="references">References</h2>
 <p>There is surprisingly little scientific literature on the topic of
 computing IISs for MIP. To our knowledge, the only publications
